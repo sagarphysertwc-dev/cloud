@@ -6,35 +6,43 @@
 <title>ESP32 Control</title>
 <style>
 :root{
-  --bg:#0f1218;--panel:#171b23;--panel2:#1e2430;--line:#2a2f3a;
-  --text:#e6e9ef;--muted:#9aa4b2;--accent:#4f8cff;--ok:#3fb950;--err:#f85149;
+  --bg:#fbf2e5;--panel:#fffdf9;--panel2:#f4e7d6;--line:#e4cfb5;
+  --text:#392518;--muted:#725b48;--accent:#6c2e00;--ok:#28764a;--err:#b33a2b;
+  --accent-soft:#f1ddc2;--sky:#287c9e;--sky-soft:#e6f2f7;
+  --pink:#bd456c;--pink-soft:#f9e8ee;--neutral:#f1ece6;
+  --shadow:0 12px 30px rgba(74,38,12,.10);
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
-header h1{font-size:18px;margin:0;font-weight:650}
+html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 85% 0%,#f2dfc5 0,transparent 34%),var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:14px 22px;background:var(--accent);color:#fff;box-shadow:0 5px 16px rgba(67,31,9,.2)}
+header img{width:46px;height:46px;object-fit:contain;border:2px solid rgba(255,255,255,.75);border-radius:14px;background:#fff;padding:3px}
+header h1{font-size:20px;margin:0;font-weight:750;color:#fff;letter-spacing:-.02em}
 .conn{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.conn input{width:280px}
-main{display:grid;gap:16px;padding:16px;grid-template-columns:minmax(300px,380px) minmax(0,1fr);align-items:start}
+.conn input{width:280px;max-width:100%;background:#fffdf9;border-color:rgba(255,255,255,.45)}
+.conn .muted{color:#f3e4d3}
+main{display:grid;gap:18px;padding:22px;max-width:1640px;margin:0 auto;grid-template-columns:minmax(290px,370px) minmax(0,1fr);align-items:start}
 @media (max-width:900px){main{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
-.card h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.card{background:var(--panel);border:1px solid rgba(108,46,0,.08);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.card h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px;justify-content:space-between;color:var(--accent);letter-spacing:-.01em}
 .card h2 + h2,.card > h2:not(:first-child){margin-top:20px}
-input,select,textarea,button{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+input,select,textarea,button{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
 input,select{width:100%}
-input:focus,select:focus,textarea:focus{outline:2px solid rgba(79,140,255,.45);outline-offset:1px;border-color:var(--accent)}
-button{cursor:pointer;background:var(--accent);border-color:transparent;color:#fff;font-weight:600;white-space:nowrap}
-button:hover{filter:brightness(1.08)}
-button:disabled{opacity:.6;cursor:not-allowed}
-button.secondary{background:var(--panel2);border-color:var(--line);color:var(--text);font-weight:500}
-button.danger{background:#b91c1c}
-button.sm{padding:5px 9px;font-size:12.5px;border-radius:5px}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(108,46,0,.24);outline-offset:1px;border-color:var(--accent)}
+button{cursor:pointer;background:var(--accent);border-color:transparent;color:#fff;font-weight:700;white-space:nowrap;box-shadow:0 4px 10px rgba(75,35,10,.15);transition:transform .15s,box-shadow .15s,background .15s}
+button:hover{background:#82400f;transform:translateY(-1px);box-shadow:0 7px 14px rgba(75,35,10,.2)}
+button:active{transform:translateY(1px);box-shadow:0 2px 5px rgba(75,35,10,.17)}
+button:disabled{opacity:.58;cursor:not-allowed;transform:none;box-shadow:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e8a83f;outline-offset:2px}
+button.secondary{background:var(--accent-soft);border-color:transparent;color:var(--accent);font-weight:650;box-shadow:none}
+button.secondary:hover{background:#e8cda9;box-shadow:0 4px 10px rgba(75,35,10,.12)}
+button.danger{background:#b33a2b}
+button.sm{padding:6px 10px;font-size:12.5px;border-radius:8px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .example-row label{font-size:12px;white-space:nowrap}
 .example-row select{width:auto;min-width:240px;max-width:100%;flex:1 1 260px}
 .field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
-label{font-weight:600;color:var(--muted);font-size:12.5px}
+label{font-weight:650;color:var(--muted);font-size:12.5px}
 .muted{color:var(--muted)}
 .small{font-size:12.5px}
 .ok{color:var(--ok)}
@@ -43,45 +51,45 @@ label{font-weight:600;color:var(--muted);font-size:12.5px}
 .kv .k{color:var(--muted)}
 .kv .v{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 details{margin:6px 0 0}
-summary{cursor:pointer;color:var(--muted)}
+summary{cursor:pointer;color:var(--accent);font-weight:650}
 .editor{position:relative}
-textarea#cmdText{width:100%;min-height:220px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.ac{position:absolute;left:0;right:0;top:calc(100% + 2px);z-index:20;background:var(--panel2);border:1px solid var(--line);border-radius:6px;max-height:200px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+textarea#cmdText{width:100%;min-height:220px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#fffefa}
+.ac{position:absolute;left:0;right:0;top:calc(100% + 2px);z-index:20;background:var(--panel);border:1px solid var(--line);border-radius:10px;max-height:200px;overflow:auto;box-shadow:0 8px 24px rgba(58,32,12,.2)}
 .ac div{padding:6px 9px;cursor:pointer;border-bottom:1px solid var(--line);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .ac div:last-child{border-bottom:0}
-.ac div:hover,.ac div.active{background:#2d3545}
-.output{margin:10px 0 0;background:#0d1015;border:1px solid var(--line);border-radius:6px;padding:10px;min-height:90px;max-height:340px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+.ac div:hover,.ac div.active{background:var(--accent-soft);color:var(--accent)}
+.output{margin:10px 0 0;background:#38271c;color:#fff4e6;border:1px solid #68462e;border-radius:10px;padding:12px;min-height:90px;max-height:340px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
 .sta-list{margin-top:8px;display:flex;flex-direction:column}
 .sta-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
 .sta-item:last-child{border-bottom:0}
 .sta-item .actions{display:flex;gap:6px}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
-.dot.on{background:var(--ok);box-shadow:0 0 6px var(--ok)}
+.dot.on{background:#70d394;box-shadow:0 0 0 3px rgba(112,211,148,.2)}
 .dot.off{background:var(--err)}
-code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
-.mode-switch{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.mode-switch button{border:0;border-radius:0;padding:4px 10px;font-size:12px;background:var(--panel2);font-weight:500}
-.mode-switch button.active{background:var(--accent);color:#fff}
+code{background:var(--accent-soft);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:var(--accent)}
+.mode-switch{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--panel2)}
+.mode-switch button{border:0;border-radius:0;padding:5px 11px;font-size:12px;background:transparent;color:var(--muted);font-weight:650;box-shadow:none}
+.mode-switch button.active{background:var(--sky);color:#fff}
 .block-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:10px;align-items:start}
 @media (max-width:700px){.block-layout{grid-template-columns:1fr}}
-.palette{border:1px solid var(--line);border-radius:8px;background:var(--panel2);padding:8px;max-height:440px;overflow:auto}
+.palette{border:1px solid var(--line);border-radius:12px;background:var(--neutral);padding:9px;max-height:440px;overflow:auto}
 .palette-search{position:sticky;top:0;z-index:2;width:100%;box-sizing:border-box;margin:0 0 6px;background:var(--panel);border-color:var(--line)}
-.palette h3{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:10px 0 5px}
+.palette h3{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:10px 0 5px}
 .palette-group:first-of-type h3{margin-top:0}
-.pal-item{display:flex;align-items:center;gap:7px;padding:6px 8px;margin-bottom:5px;border:1px solid var(--line);border-radius:6px;background:var(--panel);cursor:grab;font-size:12.5px;user-select:none}
+.pal-item{display:flex;align-items:center;gap:7px;padding:7px 8px;margin-bottom:5px;border:1px solid var(--line);border-radius:9px;background:var(--panel);cursor:grab;font-size:12.5px;user-select:none;transition:transform .12s,border-color .12s}
 .pal-item:active{cursor:grabbing}
-.pal-item:hover{border-color:var(--accent)}
-.pal-item .tag{width:5px;height:18px;border-radius:3px;background:var(--accent);flex:none}
-.canvas{min-height:240px;border:1px dashed var(--line);border-radius:8px;background:#0d1015;padding:8px;max-height:440px;overflow:auto}
+.pal-item:hover{border-color:var(--accent);transform:translateY(-1px)}
+.pal-item .tag{width:6px;height:20px;border-radius:4px;background:var(--accent);flex:none}
+.canvas{min-height:240px;border:2px dashed #d8bd9d;border-radius:12px;background:#fffaf2;padding:8px;max-height:440px;overflow:auto}
 .slot{height:10px;margin:2px 0;border-radius:4px}
-.slot.over{background:rgba(79,140,255,.4);height:16px}
-.blk{border:1px solid var(--line);border-left-width:4px;border-radius:6px;background:var(--panel2);margin:3px 0;padding:6px 8px;min-width:0}
-.blk[data-cat="motion"]{border-left-color:#4f8cff}
-.blk[data-cat="control"]{border-left-color:#d29922}
-.blk[data-cat="variables"]{border-left-color:#db61a2}
-.blk[data-cat="logic"]{border-left-color:#d29922}
-.blk[data-cat="output"]{border-left-color:#a371f7}
-.blk[data-cat="system"]{border-left-color:#3fb950}
+.slot.over{background:rgba(108,46,0,.18);height:16px}
+.blk{border:1px solid var(--line);border-left-width:5px;border-radius:9px;background:#fffdf8;margin:4px 0;padding:7px 9px;min-width:0;box-shadow:0 2px 5px rgba(60,34,13,.06)}
+.blk[data-cat="motion"]{border-left-color:var(--sky)}
+.blk[data-cat="control"]{border-left-color:#e0a126}
+.blk[data-cat="variables"]{border-left-color:var(--pink)}
+.blk[data-cat="logic"]{border-left-color:#8263b5}
+.blk[data-cat="output"]{border-left-color:#e47732}
+.blk[data-cat="system"]{border-left-color:#328250}
 .blk-head{display:flex;align-items:center;gap:6px}
 .grip{cursor:grab;color:var(--muted);user-select:none;padding:0 3px}
 .blk-title{font-weight:600}
@@ -91,36 +99,39 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
 .blk-params .pf{display:flex;flex-direction:column;gap:2px;min-width:0;max-width:100%}
 .blk-params .pf-expr{flex:1 1 190px;min-width:0;max-width:100%}
 .blk-params .pf span{font-size:10.5px;color:var(--muted)}
-.blk-params input{width:96px;max-width:100%;box-sizing:border-box;padding:4px 6px;font-size:12px}
+.blk-params input{width:96px;max-width:100%;box-sizing:border-box;padding:5px 7px;font-size:12px;background:#fff}
 .blk-params input.expr{width:100%;max-width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px}
-.blk-params input.expr.drop-ok{border-color:var(--accent);box-shadow:0 0 0 2px rgba(79,140,255,.2)}
+.blk-params input.expr.drop-ok{border-color:var(--accent);box-shadow:0 0 0 2px rgba(108,46,0,.2)}
 .blk-body{margin-top:2px}
 .blk-body-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:5px 0 0 4px}
 .blk-children{margin:4px 0 2px 14px;padding:3px 6px;border-left:2px solid var(--line)}
-.expr-help{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:8px;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--panel2)}
+.expr-help{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:8px;padding:7px;border:1px solid var(--line);border-radius:9px;background:var(--neutral)}
 .expr-help .lbl{font-size:11px;color:var(--muted);margin-right:2px}
-.expr-help .expr-chip{display:inline-flex;align-items:center;padding:2px 6px;font-size:11.5px;background:var(--panel);border:1px solid var(--line);border-radius:4px;color:var(--text);cursor:grab;user-select:none}
-.expr-help .expr-chip:hover{border-color:var(--accent)}
+.expr-help .expr-chip{display:inline-flex;align-items:center;padding:3px 7px;font-size:11.5px;background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--text);cursor:grab;user-select:none}
+.expr-help .expr-chip:hover{border-color:var(--pink);background:var(--pink-soft)}
 .expr-help .expr-chip:active{cursor:grabbing}
 .empty-hint{color:var(--muted);font-size:12px;padding:8px}
 .blockly-wrap{margin-top:8px}
-#blocklyDiv{width:100%;height:480px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#blocklyDiv{width:100%;height:480px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .blocklyToolbox,
-.blocklyToolboxDiv{background:var(--panel2)!important;color:var(--text)!important}
+.blocklyToolboxDiv{background:var(--neutral)!important;color:var(--text)!important}
 .blocklyToolboxCategory:hover,
 .blocklyToolboxCategory.blocklyToolboxSelected,
-.blocklyTreeRow:hover{background:var(--panel)!important}
+.blocklyTreeRow:hover{background:var(--sky-soft)!important}
 .blocklyToolboxCategoryLabel,
 .blocklyTreeLabel{color:var(--text)!important}
-.blocklyMainBackground{fill:#0d1015!important;stroke:var(--line)!important}
-.blocklySvg{background:#0d1015}
-.blocklyFlyoutBackground{fill:var(--panel2)!important;fill-opacity:1!important}
-.blocklyScrollbarHandle{fill:var(--line)!important}
+.blocklyMainBackground{fill:#fffaf2!important;stroke:var(--line)!important}
+.blocklySvg{background:#fffaf2}
+.blocklyFlyoutBackground{fill:#f1ece6!important;fill-opacity:1!important}
+.blocklyScrollbarHandle{fill:#c5a987!important}
+@media (max-width:600px){header{padding:12px 14px}header h1{font-size:18px}main{padding:14px}.card{padding:15px}.conn{width:100%}.conn input{flex:1 1 170px}.card h2{font-size:15px}}
 </style>
 </head>
 <body>
 <header>
-  <h1>ESP32 Control</h1>
+  <img src="/logo.png" alt="Logo">
+  <h1>ESP32 Control (WnC)</h1>
+  <button id="wncGuideBtn" type="button" class="secondary sm">WnC Guide</button>
   <div class="conn">
     <input id="baseUrl" placeholder="http://192.168.4.1" spellcheck="false" autocomplete="off">
     <button id="connectBtn" type="button">Connect</button>
@@ -1222,7 +1233,7 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
 
   const TOOLBOX_XML = `
 <xml>
-  <category name="Motion &amp; LED" colour="#4f8cff">
+  <category name="Motion &amp; LED" colour="#287c9e">
     <block type="esp_led_on"></block>
     <block type="esp_led_off"></block>
     <block type="esp_led_blink">
@@ -1234,7 +1245,7 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
     </block>
     <block type="esp_motor"></block>
   </category>
-  <category name="Control" colour="#d29922">
+  <category name="Control" colour="#d09114">
     <block type="esp_if_else">
       <value name="COND"><shadow type="logic_boolean"><field name="BOOL">TRUE</field></shadow></value>
     </block>
@@ -1252,7 +1263,7 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
       <value name="TIMEOUT"><shadow type="math_number"><field name="NUM">5000</field></shadow></value>
     </block>
   </category>
-  <category name="Events" colour="#ff6680">
+  <category name="Events" colour="#bd456c">
     <block type="esp_when_start"></block>
     <block type="esp_when_pin">
       <value name="PIN"><shadow type="math_number"><field name="NUM">34</field></shadow></value>
@@ -1270,13 +1281,13 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
       <value name="TIMEOUT"><shadow type="math_number"><field name="NUM">10000</field></shadow></value>
     </block>
   </category>
-  <category name="Logic" colour="#5b6b82">
+  <category name="Logic" colour="#8263b5">
     <block type="logic_compare"></block>
     <block type="logic_operation"></block>
     <block type="logic_negate"></block>
     <block type="logic_boolean"></block>
   </category>
-  <category name="Math" colour="#7b61ff">
+  <category name="Math" colour="#507bb5">
     <block type="math_number"></block>
     <block type="math_arithmetic">
       <value name="A"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
@@ -1305,7 +1316,7 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
       <value name="TO"><shadow type="math_number"><field name="NUM">10</field></shadow></value>
     </block>
   </category>
-  <category name="Lists" colour="#ffab19">
+  <category name="Lists" colour="#c5792a">
     <block type="esp_list_create"></block>
     <block type="esp_list_clear"></block>
     <block type="esp_list_add">
@@ -1343,18 +1354,18 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
     <block type="esp_list_min"></block>
     <block type="esp_list_max"></block>
   </category>
-  <category name="Variables" colour="#db61a2" custom="VARIABLE"></category>
-  <category name="Functions" colour="#ff6680">
+  <category name="Variables" colour="#bd456c" custom="VARIABLE"></category>
+  <category name="Functions" colour="#bd456c">
     <block type="procedures_defnoreturn"></block>
     <block type="procedures_callnoreturn"></block>
   </category>
-  <category name="Text" colour="#3ba55d">
+  <category name="Text" colour="#34875a">
     <block type="text"></block>
     <block type="text_print">
       <value name="TEXT"><shadow type="text"><field name="TEXT">hello</field></shadow></value>
     </block>
   </category>
-  <category name="Output" colour="#a371f7">
+  <category name="Output" colour="#e47732">
     <block type="esp_print">
       <value name="TEXT"><shadow type="text"><field name="TEXT">hello</field></shadow></value>
     </block>
@@ -1364,7 +1375,7 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
     <block type="esp_printvar"></block>
     <block type="esp_motor_status"></block>
   </category>
-  <category name="System &amp; pins" colour="#3fb950">
+  <category name="System &amp; pins" colour="#328250">
     <block type="esp_wifi_scan"></block>
     <block type="esp_mode"></block>
     <block type="esp_pin_mode">
@@ -1400,11 +1411,11 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
     const defs = [
       {
         type: 'esp_led_on', message0: 'LED on', previousStatement: null,
-        nextStatement: null, colour: '#4f8cff', tooltip: 'led.on()'
+        nextStatement: null, colour: '#287c9e', tooltip: 'led.on()'
       },
       {
         type: 'esp_led_off', message0: 'LED off', previousStatement: null,
-        nextStatement: null, colour: '#4f8cff', tooltip: 'led.off()'
+        nextStatement: null, colour: '#287c9e', tooltip: 'led.off()'
       },
       {
         type: 'esp_led_blink', message0: 'LED blink %1 ms %2 times',
@@ -1412,13 +1423,13 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
           { type: 'input_value', name: 'MS', check: 'Number' },
           { type: 'input_value', name: 'COUNT', check: 'Number' }
         ],
-        previousStatement: null, nextStatement: null, colour: '#4f8cff',
+        previousStatement: null, nextStatement: null, colour: '#287c9e',
         tooltip: 'led.blink(ms, count)'
       },
       {
         type: 'esp_delay', message0: 'wait %1 ms',
         args0: [{ type: 'input_value', name: 'MS', check: 'Number' }],
-        previousStatement: null, nextStatement: null, colour: '#4f8cff',
+        previousStatement: null, nextStatement: null, colour: '#287c9e',
         tooltip: 'delay(ms)'
       },
       {
@@ -1428,7 +1439,7 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
             ['clockwise', 'cw'], ['counter-clockwise', 'ccw'], ['stop', 'stop']
           ]
         }],
-        previousStatement: null, nextStatement: null, colour: '#4f8cff',
+        previousStatement: null, nextStatement: null, colour: '#287c9e',
         tooltip: 'motor.cw() / motor.ccw() / motor.stop()'
       },
       {
@@ -1437,7 +1448,7 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
           { type: 'input_value', name: 'COND', check: 'Boolean' },
           { type: 'input_value', name: 'TIMEOUT', check: 'Number' }
         ],
-        previousStatement: null, nextStatement: null, colour: '#d29922',
+        previousStatement: null, nextStatement: null, colour: '#d09114',
         tooltip: 'wait_until(condition, timeout_ms)'
       },
       {
@@ -1447,13 +1458,13 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
           { type: 'input_statement', name: 'DO' },
           { type: 'input_statement', name: 'ELSE' }
         ],
-        previousStatement: null, nextStatement: null, colour: '#d29922',
+        previousStatement: null, nextStatement: null, colour: '#d09114',
         tooltip: 'if / else'
       },
       {
         type: 'esp_when_start', message0: 'when program starts %1',
         args0: [{ type: 'input_statement', name: 'DO' }],
-        colour: '#ff6680', tooltip: 'Runs when the sequence reaches this block'
+        colour: '#bd456c', tooltip: 'Runs when the sequence reaches this block'
       },
       {
         type: 'esp_when_pin', message0: 'when pin %1 is %2 (wait up to %3 ms) %4',
@@ -1463,7 +1474,7 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
           { type: 'input_value', name: 'TIMEOUT' },
           { type: 'input_statement', name: 'DO' }
         ],
-        previousStatement: null, nextStatement: null, colour: '#ff6680',
+        previousStatement: null, nextStatement: null, colour: '#bd456c',
         tooltip: 'Wait for a pin state, then run the body'
       },
       {
@@ -1475,7 +1486,7 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
           { type: 'input_value', name: 'TIMEOUT' },
           { type: 'input_statement', name: 'DO' }
         ],
-        previousStatement: null, nextStatement: null, colour: '#ff6680',
+        previousStatement: null, nextStatement: null, colour: '#bd456c',
         tooltip: 'Wait for a variable comparison, then run the body'
       },
       {
@@ -1485,7 +1496,7 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
           { type: 'input_value', name: 'COUNT' },
           { type: 'input_statement', name: 'DO' }
         ],
-        previousStatement: null, nextStatement: null, colour: '#ff6680',
+        previousStatement: null, nextStatement: null, colour: '#bd456c',
         tooltip: 'Timer-style event: repeat the body with a delay'
       },
       {
@@ -1494,19 +1505,19 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
           { type: 'input_value', name: 'TIMEOUT' },
           { type: 'input_statement', name: 'DO' }
         ],
-        previousStatement: null, nextStatement: null, colour: '#ff6680',
+        previousStatement: null, nextStatement: null, colour: '#bd456c',
         tooltip: 'Wait for a STA connection, then run the body'
       },
       {
         type: 'esp_list_create', message0: 'create list %1',
         args0: [{ type: 'field_input', name: 'LIST', text: 'items' }],
-        previousStatement: null, nextStatement: null, colour: '#ffab19',
+        previousStatement: null, nextStatement: null, colour: '#c5792a',
         tooltip: 'Create or clear a numeric list'
       },
       {
         type: 'esp_list_clear', message0: 'clear list %1',
         args0: [{ type: 'field_input', name: 'LIST', text: 'items' }],
-        previousStatement: null, nextStatement: null, colour: '#ffab19',
+        previousStatement: null, nextStatement: null, colour: '#c5792a',
         tooltip: 'Remove all list items'
       },
       {
@@ -1515,7 +1526,7 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
           { type: 'input_value', name: 'ITEM' },
           { type: 'field_input', name: 'LIST', text: 'items' }
         ],
-        previousStatement: null, nextStatement: null, colour: '#ffab19',
+        previousStatement: null, nextStatement: null, colour: '#c5792a',
         tooltip: 'Append an item'
       },
       {
@@ -1525,7 +1536,7 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
           { type: 'input_value', name: 'INDEX' },
           { type: 'field_input', name: 'LIST', text: 'items' }
         ],
-        previousStatement: null, nextStatement: null, colour: '#ffab19',
+        previousStatement: null, nextStatement: null, colour: '#c5792a',
         tooltip: 'Insert at a 1-based position'
       },
       {
@@ -1535,7 +1546,7 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
           { type: 'field_input', name: 'LIST', text: 'items' },
           { type: 'input_value', name: 'ITEM' }
         ],
-        previousStatement: null, nextStatement: null, colour: '#ffab19',
+        previousStatement: null, nextStatement: null, colour: '#c5792a',
         tooltip: 'Replace a 1-based item'
       },
       {
@@ -1544,7 +1555,7 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
           { type: 'input_value', name: 'INDEX' },
           { type: 'field_input', name: 'LIST', text: 'items' }
         ],
-        previousStatement: null, nextStatement: null, colour: '#ffab19',
+        previousStatement: null, nextStatement: null, colour: '#c5792a',
         tooltip: 'Delete a 1-based item'
       },
       {
@@ -1553,25 +1564,25 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
           { type: 'input_value', name: 'ITEM' },
           { type: 'field_input', name: 'LIST', text: 'items' }
         ],
-        previousStatement: null, nextStatement: null, colour: '#ffab19',
+        previousStatement: null, nextStatement: null, colour: '#c5792a',
         tooltip: 'Remove the first matching value'
       },
       {
         type: 'esp_list_show', message0: 'show list %1',
         args0: [{ type: 'field_input', name: 'LIST', text: 'items' }],
-        previousStatement: null, nextStatement: null, colour: '#ffab19',
+        previousStatement: null, nextStatement: null, colour: '#c5792a',
         tooltip: 'Print the list'
       },
       {
         type: 'esp_list_sort', message0: 'sort list %1',
         args0: [{ type: 'field_input', name: 'LIST', text: 'items' }],
-        previousStatement: null, nextStatement: null, colour: '#ffab19',
+        previousStatement: null, nextStatement: null, colour: '#c5792a',
         tooltip: 'Sort ascending'
       },
       {
         type: 'esp_list_reverse', message0: 'reverse list %1',
         args0: [{ type: 'field_input', name: 'LIST', text: 'items' }],
-        previousStatement: null, nextStatement: null, colour: '#ffab19',
+        previousStatement: null, nextStatement: null, colour: '#c5792a',
         tooltip: 'Reverse order'
       },
       {
@@ -1580,12 +1591,12 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
           { type: 'input_value', name: 'INDEX' },
           { type: 'field_input', name: 'LIST', text: 'items' }
         ],
-        output: 'Number', colour: '#ffab19', tooltip: 'Read a 1-based item'
+        output: 'Number', colour: '#c5792a', tooltip: 'Read a 1-based item'
       },
       {
         type: 'esp_list_length', message0: 'length of list %1',
         args0: [{ type: 'field_input', name: 'LIST', text: 'items' }],
-        output: 'Number', colour: '#ffab19', tooltip: 'Number of items'
+        output: 'Number', colour: '#c5792a', tooltip: 'Number of items'
       },
       {
         type: 'esp_list_index', message0: 'item number of %1 in list %2',
@@ -1593,7 +1604,7 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
           { type: 'input_value', name: 'ITEM' },
           { type: 'field_input', name: 'LIST', text: 'items' }
         ],
-        output: 'Number', colour: '#ffab19', tooltip: '1-based index or 0 if absent'
+        output: 'Number', colour: '#c5792a', tooltip: '1-based index or 0 if absent'
       },
       {
         type: 'esp_list_contains', message0: 'list %1 contains %2',
@@ -1601,53 +1612,53 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
           { type: 'field_input', name: 'LIST', text: 'items' },
           { type: 'input_value', name: 'ITEM' }
         ],
-        output: 'Boolean', colour: '#ffab19', tooltip: 'Whether the value is in the list'
+        output: 'Boolean', colour: '#c5792a', tooltip: 'Whether the value is in the list'
       },
       {
         type: 'esp_list_sum', message0: 'sum of list %1',
         args0: [{ type: 'field_input', name: 'LIST', text: 'items' }],
-        output: 'Number', colour: '#ffab19', tooltip: 'Sum of list values'
+        output: 'Number', colour: '#c5792a', tooltip: 'Sum of list values'
       },
       {
         type: 'esp_list_avg', message0: 'average of list %1',
         args0: [{ type: 'field_input', name: 'LIST', text: 'items' }],
-        output: 'Number', colour: '#ffab19', tooltip: 'Average of list values'
+        output: 'Number', colour: '#c5792a', tooltip: 'Average of list values'
       },
       {
         type: 'esp_list_min', message0: 'minimum of list %1',
         args0: [{ type: 'field_input', name: 'LIST', text: 'items' }],
-        output: 'Number', colour: '#ffab19', tooltip: 'Smallest list value'
+        output: 'Number', colour: '#c5792a', tooltip: 'Smallest list value'
       },
       {
         type: 'esp_list_max', message0: 'maximum of list %1',
         args0: [{ type: 'field_input', name: 'LIST', text: 'items' }],
-        output: 'Number', colour: '#ffab19', tooltip: 'Largest list value'
+        output: 'Number', colour: '#c5792a', tooltip: 'Largest list value'
       },
       {
         type: 'esp_print', message0: 'print %1',
         args0: [{ type: 'input_value', name: 'TEXT' }],
-        previousStatement: null, nextStatement: null, colour: '#a371f7',
+        previousStatement: null, nextStatement: null, colour: '#e47732',
         tooltip: 'print(value or text)'
       },
       {
         type: 'esp_printnum', message0: 'print value %1',
         args0: [{ type: 'input_value', name: 'VALUE', check: 'Number' }],
-        previousStatement: null, nextStatement: null, colour: '#a371f7',
+        previousStatement: null, nextStatement: null, colour: '#e47732',
         tooltip: 'printnum(expression)'
       },
       {
         type: 'esp_printvar', message0: 'print variable %1',
         args0: [{ type: 'field_variable', name: 'VAR', variable: 'count', variableTypes: [''] }],
-        previousStatement: null, nextStatement: null, colour: '#a371f7',
+        previousStatement: null, nextStatement: null, colour: '#e47732',
         tooltip: 'printvar(variable_name)'
       },
       {
         type: 'esp_motor_status', message0: 'motor status', previousStatement: null,
-        nextStatement: null, colour: '#a371f7', tooltip: 'motor.status()'
+        nextStatement: null, colour: '#e47732', tooltip: 'motor.status()'
       },
       {
         type: 'esp_wifi_scan', message0: 'Wi-Fi scan', previousStatement: null,
-        nextStatement: null, colour: '#3fb950', tooltip: 'wifi.scan()'
+        nextStatement: null, colour: '#328250', tooltip: 'wifi.scan()'
       },
       {
         type: 'esp_mode', message0: 'Wi-Fi mode %1',
@@ -1656,7 +1667,7 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
             ['AP + STA', 'apsta'], ['STA', 'sta'], ['AP', 'ap']
           ]
         }],
-        previousStatement: null, nextStatement: null, colour: '#3fb950',
+        previousStatement: null, nextStatement: null, colour: '#328250',
         tooltip: 'mode("apsta" | "sta" | "ap")'
       },
       {
@@ -1665,7 +1676,7 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
           { type: 'input_value', name: 'PIN' },
           { type: 'field_dropdown', name: 'MODE', options: [['output', 'out'], ['input', 'in'], ['pull-up', 'up'], ['pull-down', 'down']] }
         ],
-        previousStatement: null, nextStatement: null, colour: '#3fb950',
+        previousStatement: null, nextStatement: null, colour: '#328250',
         tooltip: 'pin.mode(pin, mode)'
       },
       {
@@ -1674,30 +1685,30 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
           { type: 'input_value', name: 'PIN' },
           { type: 'field_dropdown', name: 'VALUE', options: [['HIGH', '1'], ['LOW', '0']] }
         ],
-        previousStatement: null, nextStatement: null, colour: '#3fb950',
+        previousStatement: null, nextStatement: null, colour: '#328250',
         tooltip: 'pin.write(pin, 1|0)'
       },
       {
         type: 'esp_pin_read', message0: 'pin %1 value',
         args0: [{ type: 'input_value', name: 'PIN' }],
-        output: 'Number', colour: '#3fb950', tooltip: 'pin.read(pin)'
+        output: 'Number', colour: '#328250', tooltip: 'pin.read(pin)'
       },
       {
         type: 'esp_millis', message0: 'millis()', output: 'Number',
-        colour: '#3fb950', tooltip: 'millis()'
+        colour: '#328250', tooltip: 'millis()'
       },
       {
         type: 'esp_wifi_connected', message0: 'Wi-Fi connected', output: 'Boolean',
-        colour: '#3fb950', tooltip: 'wifi_connected()'
+        colour: '#328250', tooltip: 'wifi_connected()'
       },
       {
         type: 'esp_reboot', message0: 'reboot device', previousStatement: null,
-        nextStatement: null, colour: '#3fb950', tooltip: 'reboot()'
+        nextStatement: null, colour: '#328250', tooltip: 'reboot()'
       },
       {
         type: 'esp_raw', message0: 'raw DSL %1',
         args0: [{ type: 'field_input', name: 'CODE', text: 'print("hello")' }],
-        previousStatement: null, nextStatement: null, colour: '#3fb950',
+        previousStatement: null, nextStatement: null, colour: '#328250',
         tooltip: 'Insert a raw DSL statement'
       }
     ];
@@ -2045,7 +2056,7 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
       media: 'vendor/blockly/media/',
       renderer: 'zelos',
       sounds: false,
-      grid: { spacing: 22, length: 3, colour: '#1b2230', snap: true },
+      grid: { spacing: 22, length: 3, colour: '#dfceb8', snap: true },
       zoom: { controls: true, wheel: true, startScale: 0.85, maxScale: 1.6, minScale: 0.4 },
       trashcan: true,
       move: { scrollbars: true, drag: true, wheel: true }
@@ -2240,5 +2251,6 @@ code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;pad
   init();
 })();
 </script>
+<script>document.getElementById('wncGuideBtn').addEventListener('click',function(){window.open('wncguide.html','wncguide','width=640,height=720');});</script>
 </body>
 </html>

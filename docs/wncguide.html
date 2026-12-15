@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WnC Guide - Connect Controller</title>
+<style>
+:root{
+  --bg:#fbf2e5;--panel:#fffdf9;--panel2:#f4e7d6;--line:#e4cfb5;
+  --text:#392518;--muted:#725b48;--accent:#6c2e00;--accent-soft:#f1ddc2;
+  --sky:#287c9e;--sky-soft:#e6f2f7;--pink:#bd456c;--pink-soft:#f9e8ee;
+  --neutral:#f1ece6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 90% 0%,var(--sky-soft) 0,transparent 36%),radial-gradient(ellipse at 0% 50%,#f9e8ee 0,transparent 32%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;gap:14px;align-items:center;padding:14px 20px;background:var(--accent);color:#fff;box-shadow:0 5px 16px rgba(67,31,9,.2)}
+header img{width:48px;height:48px;object-fit:contain;border:2px solid rgba(255,255,255,.75);border-radius:14px;background:#fff;padding:3px}
+header h1{font-size:20px;margin:0;color:#fff;letter-spacing:-.02em}
+main{max-width:780px;margin:0 auto;padding:24px 18px}
+.card{background:var(--panel);border:1px solid rgba(108,46,0,.08);border-radius:20px;padding:22px;margin-bottom:18px;box-shadow:0 12px 30px rgba(74,38,12,.1)}
+.card h2{font-size:21px;line-height:1.25;color:var(--accent);margin:0 0 18px;letter-spacing:-.025em}
+.step{display:flex;align-items:center;gap:14px;margin:10px 0;padding:12px 14px;background:var(--sky-soft);border:1px solid #d5e8ef;border-radius:13px;transition:transform .15s,box-shadow .15s}
+.step:nth-of-type(even){background:var(--pink-soft);border-color:#f0d7e0}
+.step:hover{transform:translateY(-1px);box-shadow:0 5px 12px rgba(74,38,12,.08)}
+.step.warning{background:#fff2d6;border-color:#efcf85;color:#61410d}
+.num{width:36px;height:36px;border-radius:12px;background:var(--sky);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;box-shadow:0 3px 7px rgba(74,38,12,.16)}
+.step:nth-of-type(even) .num{background:var(--pink)}
+.step.warning .num{background:#d49319}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;cursor:pointer;border:2px solid transparent;border-radius:11px;padding:10px 15px;background:var(--accent);color:#fff;font-weight:700;box-shadow:0 4px 10px rgba(75,35,10,.15);transition:transform .15s,box-shadow .15s,background .15s}
+button:hover{background:#82400f;transform:translateY(-1px);box-shadow:0 7px 14px rgba(75,35,10,.2)}
+button:active{transform:translateY(1px)}
+button:focus-visible{outline:3px solid #e8a83f;outline-offset:3px}
+button.pink{background:var(--pink);color:#fff;box-shadow:0 4px 10px rgba(189,69,108,.2)}
+button.pink:hover{background:#a9365b}
+@media(max-width:520px){header{padding:12px 14px}header h1{font-size:18px}main{padding:15px 12px}.card{padding:17px;border-radius:16px}.card h2{font-size:19px}.step{align-items:flex-start;padding:11px;gap:11px}}
+</style>
+</head>
+<body>
+<header>
+  <img src="/logo.png" alt="Logo">
+  <h1>WnC Guide (Wise and Crazy)</h1>
+</header>
+<main>
+  <div class="card">
+    <h2>Easy steps to connect your WnC controller brick</h2>
+    <div class="step"><div class="num">1</div><div>Turn on the WnC controller brick and wait for its Wi-Fi light.</div></div>
+    <div class="step"><div class="num">2</div><div>Join the brick's Wi-Fi (ESP32-AP) from your device.</div></div>
+    <div class="step"><div class="num">3</div><div>Open ddnc.html and set the device URL to http://192.168.4.1.</div></div>
+    <div class="step"><div class="num">4</div><div>Press Connect and check Status shows connected.</div></div>
+    <div class="step warning"><div class="num">!</div><div>Warning: Do not reload the page after connecting to AP, because AP has no internet to load this page again.</div></div>
+    <div class="step"><div class="num">5</div><div>You are ready! Run commands or use blocks.</div></div>
+  </div>
+  <div class="card">
+    <h2>View options</h2>
+    <div class="btnrow">
+      <button id="parentBtn">Open in parent</button>
+      <button id="newtabBtn" class="pink">Open in new tab</button>
+    </div>
+  </div>
+</main>
+<script>
+document.getElementById('parentBtn').addEventListener('click',function(){
+  if(window.opener){ window.opener.location.href='wncguide.html'; window.close(); }
+  else { window.location.href='wncguide.html'; }
+});
+document.getElementById('newtabBtn').addEventListener('click',function(){
+  window.open('wncguide.html','_blank');
+});
+</script>
+</body>
+</html>
